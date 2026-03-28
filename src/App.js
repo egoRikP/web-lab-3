@@ -2,6 +2,7 @@ import "./App.css";
 import NavigationBar from "../src/components/NavigationBar.js";
 import Footer from "../src/components/Footer.js";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { MainPage } from "./pages/MainPage.js";
 
 function App() {
   return (
@@ -10,6 +11,7 @@ function App() {
         <NavigationBar />
 
         <Routes>
+          <Route path="/" element={<MainPage />} />
         </Routes>
 
         <Footer />
