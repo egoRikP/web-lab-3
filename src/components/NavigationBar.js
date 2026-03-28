@@ -5,8 +5,21 @@ import startupIcon from "../assets/images/startup-icon.png";
 import marketIcon from "../assets/images/market-icon.png";
 import investorIcon from "../assets/images/investor-icon.png";
 import { Link } from "react-router-dom";
+import { useContext } from "react";
+import { DataContext } from "../context/DataContext";
+import { useNavigate } from "react-router-dom";
 
 export default function NavigationBar() {
+  const { userData, setUserData } = useContext(DataContext);
+
+  const navigate = useNavigate();
+
+  function logout() {
+    setUserData(null);
+    localStorage.removeItem(`user`);
+    navigate("/");
+  }
+
   function toggleMenu() {
     document.getElementById("navigation").classList.toggle("open");
     document.getElementById("auth").classList.toggle("open");
@@ -49,14 +62,20 @@ export default function NavigationBar() {
       </nav>
 
       <div className="auth" id="auth">
-        <Link className="auth-item" to="/register">
-          Реєстрація
-        </Link>
-        <Link className="auth-item" to="/login">
-          Вхід
-        </Link>
-
-        <button className="button red">Вихід</button>
+        {userData ? (
+          <button className="button red" onClick={logout}>
+            Вихід
+          </button>
+        ) : (
+          <>
+            <Link className="auth-item" to="/register">
+              Реєстрація
+            </Link>
+            <Link className="auth-item" to="/login">
+              Вхід
+            </Link>
+          </>
+        )}
       </div>
     </header>
   );
