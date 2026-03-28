@@ -4,6 +4,7 @@ import logo from "../assets/images/logo-icon.png";
 import startupIcon from "../assets/images/startup-icon.png";
 import marketIcon from "../assets/images/market-icon.png";
 import investorIcon from "../assets/images/investor-icon.png";
+import { Link } from "react-router-dom";
 
 export default function NavigationBar() {
   function toggleMenu() {
@@ -13,10 +14,10 @@ export default function NavigationBar() {
 
   return (
     <header className="header wrapper">
-      <a href="/" className="header-main">
+      <Link to={"/"} className="header-main">
         <img className="header-logo" src={logo} alt="Логотип Startup" />
         <span className="header-text">Startup</span>
-      </a>
+      </Link>
 
       <button className="burger" aria-label="Меню" onClick={toggleMenu}>
         <span></span>
@@ -27,33 +28,33 @@ export default function NavigationBar() {
       <nav className="navigation" id="navigation">
         <ul className="navigation-list">
           <li>
-            <a href="/my-startup" className="navigation-item">
+            <Link to={"/my-startup"} className="navigation-item">
               <img className="navigation-icon" src={startupIcon} alt="" />
               <span className="navigation-text">Мій стартап</span>
-            </a>
+            </Link>
           </li>
           <li>
-            <a href="/market" className="navigation-item">
+            <Link to="/market" className="navigation-item">
               <img className="navigation-icon" src={marketIcon} alt="" />
               <span className="navigation-text">Ринок</span>
-            </a>
+            </Link>
           </li>
           <li>
-            <a href="/investors" className="navigation-item">
+            <Link to="/investors" className="navigation-item">
               <img className="navigation-icon" src={investorIcon} alt="" />
               <span className="navigation-text">Інвестори</span>
-            </a>
+            </Link>
           </li>
         </ul>
       </nav>
 
       <div className="auth" id="auth">
-        <a className="auth-item" href="/register">
+        <Link className="auth-item" to="/register">
           Реєстрація
-        </a>
-        <a className="auth-item" href="/login">
+        </Link>
+        <Link className="auth-item" to="/login">
           Вхід
-        </a>
+        </Link>
 
         <button className="button red">Вихід</button>
       </div>

@@ -1,4 +1,5 @@
 import "../assets/styles/Footer.css";
+import { Link } from "react-router-dom";
 
 export default function Footer() {
   return (
@@ -7,13 +8,13 @@ export default function Footer() {
         <nav className="footer-navigation">
           <ul className="footer-navigation-list">
             <li>
-              <a href="my-startup">Мій стартап</a>
+              <Link href="/my-startup">Мій стартап</Link>
             </li>
             <li>
-              <a href="market">Ринок</a>
+              <Link href="/market">Ринок</Link>
             </li>
             <li>
-              <a href="investors">Інвестори</a>
+              <Link href="/investors">Інвестори</Link>
             </li>
           </ul>
         </nav>
