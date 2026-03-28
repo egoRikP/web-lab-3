@@ -53,10 +53,7 @@ export function RegisterPage() {
     };
 
     setData(newData);
-    localStorage.setItem("data", JSON.stringify(newData));
-
     setUserData(newUser);
-    localStorage.setItem("user", JSON.stringify(newUser));
 
     navigate("/my-startup");
   };

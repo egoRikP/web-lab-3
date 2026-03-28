@@ -9,13 +9,11 @@ export const DataProvider = ({ children }) => {
 
   useEffect(() => {
     const storedData = localStorage.getItem("data");
-
     if (storedData) {
       setData(JSON.parse(storedData));
     } else {
       loadJson().then((data) => {
         setData(data);
-        localStorage.setItem("data", JSON.stringify(data));
       });
     }
 
@@ -24,6 +22,29 @@ export const DataProvider = ({ children }) => {
       setUserData(JSON.parse(storedUser));
     }
   }, []);
+
+  useEffect(() => {
+    if (!userData) {
+      return;
+    }
+    localStorage.setItem("user", JSON.stringify(userData));
+
+    if (data) {
+      setData((prev) => ({
+        ...prev,
+        users: prev.users.map((u) =>
+          u.email === userData.email ? userData : u,
+        ),
+      }));
+    }
+  }, [userData]);
+
+  useEffect(() => {
+    if (data) {
+      console.log("Data", data);
+      localStorage.setItem("data", JSON.stringify(data));
+    }
+  }, [data]);
 
   return (
     <DataContext.Provider

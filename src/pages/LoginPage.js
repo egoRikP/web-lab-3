@@ -44,7 +44,6 @@ export function LoginPage() {
     }
 
     setUserData(user);
-    localStorage.setItem("user", JSON.stringify(user));
 
     navigate("/my-startup");
   };
