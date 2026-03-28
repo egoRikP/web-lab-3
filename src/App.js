@@ -4,6 +4,7 @@ import Footer from "../src/components/Footer.js";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { MainPage } from "./pages/MainPage.js";
 import { DataProvider } from "./context/DataContext.js";
+import { LoginPage } from "./pages/LoginPage.js";
 
 function App() {
   return (
@@ -13,6 +14,7 @@ function App() {
           <NavigationBar />
           <Routes>
             <Route path="/" element={<MainPage />} />
+            <Route path="/login" element={<LoginPage />} />
           </Routes>
           <Footer />
         </div>
