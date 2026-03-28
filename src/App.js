@@ -7,6 +7,7 @@ import { DataProvider } from "./context/DataContext.js";
 import { LoginPage } from "./pages/LoginPage.js";
 import { RegisterPage } from "./pages/RegisterPage.js";
 import { CreateStartupPage } from "./pages/CreateStartupPage.js";
+import { InvestorPage } from "./pages/InvestorPage.js";
 
 function App() {
   return (
@@ -19,6 +20,7 @@ function App() {
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
             <Route path="/create-startup" element={<CreateStartupPage />} />
+            <Route path="/investors" element={<InvestorPage />} />
           </Routes>
           <Footer />
         </div>
