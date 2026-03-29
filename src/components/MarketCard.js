@@ -1,43 +1,16 @@
-import { useContext } from "react";
-import { DataContext } from "../context/DataContext";
-
 import fieldIcon from "../assets/images/field-icon.png";
 import regionIcon from "../assets/images/region-icon.png";
 import { asList } from "../utils/renderUtils";
 
-export function MarketCard({ market }) {
-  const { userData, hasCompany, data, setUserData } = useContext(DataContext);
-
-  function isIsMyCategory() {
-    return (
-      market.area.some((e) => (userData?.company?.area || []).includes(e)) &&
-      market.region.some((e) => (userData?.company?.region || []).includes(e))
-    );
-  }
-
-  function takeMarket() {
-    if (
-      !isIsMyCategory() ||
-      userData.company.myMarkets.includes(market.id) ||
-      market.averageCheckPercent > userData.company.myCompanyPart ||
-      userData.company.balance - market.startSum < 0
-    ) {
-      return;
-    }
-
-    setUserData((prev) => ({
-      ...prev,
-      company: {
-        ...prev.company,
-        balance: prev.company.balance - market.monthPayment,
-        monthCosts: prev.company.monthCosts + market.monthPayment,
-        myMarkets: [...prev.company.myMarkets, market.id],
-      },
-    }));
-  }
-
+export function MarketCard({
+  market,
+  canTakeMarket,
+  isMyMarket,
+  isMyCategory,
+  takeMarket,
+}) {
   return (
-    <li className={`card-item ${isIsMyCategory() ? "myCategory" : ""}`}>
+    <li className={`card-item ${isMyCategory ? "myCategory" : ""}`}>
       <div className="card-row grid-2">
         <div className="icon-text">
           <img src={regionIcon} alt="Region" />
@@ -72,11 +45,11 @@ export function MarketCard({ market }) {
           <p className="green">висока</p>
         </div>
       </div>
-      {userData && userData.company.myMarkets?.includes(market.id) ? (
+      {isMyMarket ? (
         <button
           type="button"
-          data-id="${market.id}"
           className="button no-active full-width market-button"
+          disabled
         >
           вже на ринку
         </button>
@@ -84,7 +57,7 @@ export function MarketCard({ market }) {
         <button
           type="button"
           className="button green-btn full-width market-button"
-          disabled={!hasCompany}
+          disabled={canTakeMarket}
           onClick={takeMarket}
         >
           увійти

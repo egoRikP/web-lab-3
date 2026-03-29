@@ -1,34 +1,9 @@
-import { useContext } from "react";
-import { DataContext } from "../context/DataContext";
 import { asList } from "../utils/renderUtils";
 
 import fieldIcon from "../assets/images/field-icon.png";
 import regionIcon from "../assets/images/region-icon.png";
 
-export function CompetitorCard({ competitor }) {
-  const { data } = useContext(DataContext);
-
-  function getCompetitorShare() {
-    let compStrength = competitor.company.empoyees + competitor.company.offices;
-
-    let totalMarketStrength = data.users
-      .filter((c) => c.company && Object.keys(c.company).length !== 0)
-      .filter((c) => {
-        let isSameArea = c.company.area?.some((a) =>
-          competitor.company.area?.includes(a),
-        );
-        let isSameRegion = c.company.region?.some((r) =>
-          competitor.company.region?.includes(r),
-        );
-        return isSameArea && isSameRegion;
-      })
-      .reduce((sum, c) => sum + (c.company.empoyees + c.company.offices), 0);
-
-    return totalMarketStrength > 0
-      ? +((compStrength / totalMarketStrength) * 100).toFixed(1)
-      : 0;
-  }
-
+export function CompetitorCard({ competitor, share }) {
   return (
     <li className="card-item myItem">
       <div className="competitor-header">
@@ -46,7 +21,7 @@ export function CompetitorCard({ competitor }) {
       <div className="card-row grid-2">
         <div className="stat-block">
           <h4 className="label">Частка ринку</h4>
-          <p className="green">{getCompetitorShare()}%</p>
+          <p className="green">{share}%</p>
         </div>
         <div className="stat-block">
           <h4 className="label">прибуток</h4>

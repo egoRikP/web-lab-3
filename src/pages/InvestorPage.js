@@ -5,7 +5,7 @@ import { InvestorCard } from "../components/InvestorCard.js";
 import { DataContext } from "../context/DataContext.js";
 
 export function InvestorPage() {
-  const { data, userData } = useContext(DataContext);
+  const { data, userData, hasCompany, setUserData } = useContext(DataContext);
 
   const investors = data?.investors ?? [];
   const areas = data?.area ?? [];
@@ -24,6 +24,34 @@ export function InvestorPage() {
       : investors.filter((inv) =>
           inv.area?.some((a) => activeFilter.includes(a)),
         );
+
+  const isMatchingArea = (investor) =>
+    userData?.company?.area?.some((area) => investor.area?.includes(area)) &&
+    userData?.company?.region?.some((region) =>
+      investor.region?.includes(region),
+    );
+
+  function addInvestor(investor) {
+    if (
+      !hasCompany ||
+      !isMatchingArea(investor) ||
+      userData.company.investors.includes(investor.id) ||
+      userData.company.myCompanyPart <= 50
+    ) {
+      return;
+    }
+
+    setUserData({
+      ...userData,
+      company: {
+        ...userData.company,
+        myCompanyPart:
+          userData.company.myCompanyPart - investor.averageCheckPercent,
+        balance: userData.company.balance + investor.check,
+        investors: [...userData.company.investors, investor.id],
+      },
+    });
+  }
 
   return (
     <main className="wrapper">
@@ -53,7 +81,14 @@ export function InvestorPage() {
                 <p>Немає за фільтрами</p>
               ) : (
                 filteredInvestors.map((investor) => (
-                  <InvestorCard key={investor.id} investor={investor} />
+                  <InvestorCard
+                    key={investor.id}
+                    investor={investor}
+                    userData={userData}
+                    hasCompany={hasCompany}
+                    isMatchingArea={isMatchingArea}
+                    onAddInvestor={addInvestor}
+                  />
                 ))
               )}
             </ul>

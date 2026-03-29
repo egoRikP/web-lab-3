@@ -1,41 +1,18 @@
-import { DataContext } from "../context/DataContext.js";
-
 import investorIcon from "../assets/images/investor-icon.png";
 
-import { useContext } from "react";
 import { asList } from "../utils/renderUtils";
 
-export function InvestorCard({ investor }) {
-  const { userData, isLoggedIn, hasCompany, setUserData } =
-    useContext(DataContext);
-
-  const isMatchingArea = userData?.company?.area?.some((area) =>
-    investor.area.includes(area),
-  );
-
-  function addInvestor() {
-    if (
-      !isMatchingArea ||
-      userData.company.investors.includes(investor.id) ||
-      userData.company.myCompanyPart <= 50
-    ) {
-      return;
-    }
-
-    setUserData({
-      ...userData,
-      company: {
-        ...userData.company,
-        myCompanyPart:
-          userData.company.myCompanyPart - investor.averageCheckPercent,
-        balance: userData.company.balance + investor.check,
-        investors: [...userData.company.investors, investor.id],
-      },
-    });
-  }
-
+export function InvestorCard({
+  investor,
+  userData,
+  hasCompany,
+  isMatchingArea,
+  onAddInvestor,
+}) {
   return (
-    <li className={`investor-item ${isMatchingArea ? "myCategory" : ""}`}>
+    <li
+      className={`investor-item ${isMatchingArea(investor) ? "myCategory" : ""}`}
+    >
       <div className="investor-header">
         <img className="investor-icon" src={investorIcon} alt="Investor icon" />
         <p className="investor-name">{investor.title}</p>
@@ -74,7 +51,7 @@ export function InvestorCard({ investor }) {
       {!userData?.company.investors?.includes(investor.id) ? (
         <button
           className="button green investor-button"
-          onClick={addInvestor}
+          onClick={() => onAddInvestor(investor)}
           disabled={!hasCompany}
         >
           Запросити

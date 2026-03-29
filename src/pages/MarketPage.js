@@ -10,7 +10,7 @@ import { useState } from "react";
 import fieldIcon from "../assets/images/field-icon.png";
 
 export function MarketPage() {
-  const { data } = useContext(DataContext);
+  const { userData, hasCompany, data, setUserData } = useContext(DataContext);
 
   const competitors = data?.users ?? [];
 
@@ -26,13 +26,68 @@ export function MarketPage() {
     );
   };
 
-  const filteredCompetitors = competitors.filter(
-    (c) =>
+  const filteredCompetitors = competitors.filter((c) => {
+    return (
       c.company &&
       Object.keys(c.company).length > 0 &&
       (activeFilter.length === 0 ||
-        c.company.area?.some((a) => activeFilter.includes(a))),
-  );
+        c.company.area?.some((a) => activeFilter.includes(a)))
+    );
+  });
+
+  function getCompetitorShare(competitor) {
+    let compStrength = competitor.company.empoyees + competitor.company.offices;
+
+    let totalMarketStrength = data.users
+      .filter((c) => c.company && Object.keys(c.company).length !== 0)
+      .filter((c) => {
+        let isSameArea = c.company.area?.some((a) =>
+          competitor.company.area?.includes(a),
+        );
+        let isSameRegion = c.company.region?.some((r) =>
+          competitor.company.region?.includes(r),
+        );
+        return isSameArea && isSameRegion;
+      })
+      .reduce((sum, c) => sum + (c.company.empoyees + c.company.offices), 0);
+
+    return totalMarketStrength > 0
+      ? +((compStrength / totalMarketStrength) * 100).toFixed(1)
+      : 0;
+  }
+
+  function isMyCategory(market) {
+    return (
+      market.area.some((e) => (userData?.company?.area || []).includes(e)) &&
+      market.region.some((e) => (userData?.company?.region || []).includes(e))
+    );
+  }
+
+  function isMyMarket(market) {
+    return userData && userData.company.myMarkets?.includes(market.id);
+  }
+
+  function takeMarket(market) {
+    if (
+      !hasCompany ||
+      !isMyCategory(market) ||
+      userData.company.myMarkets.includes(market.id) ||
+      market.averageCheckPercent > userData.company.myCompanyPart ||
+      userData.company.balance - market.startSum < 0
+    ) {
+      return;
+    }
+
+    setUserData((prev) => ({
+      ...prev,
+      company: {
+        ...prev.company,
+        balance: prev.company.balance - market.startSum,
+        monthCosts: prev.company.monthCosts + market.monthPayment,
+        myMarkets: [...prev.company.myMarkets, market.id],
+      },
+    }));
+  }
 
   return (
     <main className="wrapper">
@@ -98,7 +153,15 @@ export function MarketPage() {
           <h3 className="dashboard-title">Ринки збуту</h3>
           <ul className="market-list cards-list" id="market-list">
             {data?.markets.map((market) => (
-              <MarketCard className="" key={market.id} market={market} />
+              <MarketCard
+                className=""
+                key={market.id}
+                market={market}
+                canTakeMarket={!hasCompany}
+                isMyMarket={isMyMarket(market)}
+                isMyCategory={isMyCategory(market)}
+                takeMarket={() => takeMarket(market)}
+              />
             ))}
           </ul>
         </div>
@@ -140,6 +203,7 @@ export function MarketPage() {
                   <CompetitorCard
                     key={competitor.email}
                     competitor={competitor}
+                    share={getCompetitorShare(competitor)}
                   />
                 ))}
               </ul>

@@ -92,6 +92,40 @@ export function MyStartupPage() {
     );
   }
 
+  const share = (investor) =>
+    (userData?.company?.balance || 0) * (investor.averageCheckPercent / 100);
+
+  function getMyMarketShare(marketIndex) {
+    let myStrength = userData.company.empoyees + userData.company.offices;
+    let competitorsStrength = getValidCompetitors()
+      .filter((c) => c.company.myMarkets?.includes(marketIndex))
+      .reduce((sum, c) => sum + (c.company.empoyees + c.company.offices), 0);
+
+    let totalStrength = myStrength + competitorsStrength;
+    return totalStrength > 0
+      ? ((myStrength / totalStrength) * 100).toFixed(1)
+      : 100;
+  }
+
+  function leaveMarket(market) {
+    if (!userData) return;
+
+    const newMyMarkets = userData.company.myMarkets.filter(
+      (id) => id !== market.id,
+    );
+
+    const targetMarket = data.markets.find((m) => m.id === market.id);
+
+    setUserData((prev) => ({
+      ...prev,
+      company: {
+        ...prev.company,
+        myMarkets: newMyMarkets,
+        monthCosts: prev.company.monthCosts - (targetMarket?.monthPayment || 0),
+      },
+    }));
+  }
+
   function nextMonth() {
     let totalIncome = 0;
     const company = userData.company;
@@ -323,7 +357,12 @@ export function MyStartupPage() {
             </thead>
             <tbody id="companyMarketsTable">
               {myMarkets.map((market) => (
-                <MyMarketRow key={market.id} market={market} />
+                <MyMarketRow
+                  key={market.id}
+                  market={market}
+                  share={getMyMarketShare(market.id)}
+                  leaveMarket={() => leaveMarket(market)}
+                />
               ))}
             </tbody>
           </table>
@@ -344,7 +383,11 @@ export function MyStartupPage() {
             </thead>
             <tbody id="companyInvestors">
               {myInvestors.map((investor) => (
-                <MyInvestorRow key={investor.id} investor={investor} />
+                <MyInvestorRow
+                  key={investor.id}
+                  investor={investor}
+                  share={share(investor)}
+                />
               ))}
             </tbody>
           </table>
