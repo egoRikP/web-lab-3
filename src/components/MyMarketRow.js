@@ -1,18 +1,9 @@
 import { DataContext } from "../context/DataContext";
 import { useContext } from "react";
+import { asList } from "../utils/renderUtils";
 
 export function MyMarketRow({ market }) {
   const { data, userData, setUserData } = useContext(DataContext);
-
-  function asList(list) {
-    return (
-      <ul>
-        {list.map((element, index) => (
-          <li key={index}>{element}</li>
-        ))}
-      </ul>
-    );
-  }
 
   function getValidCompetitors() {
     return data.users.filter(

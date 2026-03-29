@@ -9,19 +9,10 @@ import { DataContext } from "../context/DataContext.js";
 import { Link } from "react-router-dom";
 import { MyInvestorRow } from "../components/MyInvestorRow.js";
 import { MyMarketRow } from "../components/MyMarketRow.js";
+import { asList } from "../utils/renderUtils";
 
 export function MyStartupPage() {
   const { data, setData, userData, setUserData } = useContext(DataContext);
-
-  function asList(list) {
-    return (
-      <ul>
-        {list.map((element, index) => (
-          <li key={index}>{element}</li>
-        ))}
-      </ul>
-    );
-  }
 
   function addOffice() {
     setUserData({

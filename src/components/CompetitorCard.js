@@ -1,21 +1,12 @@
 import { useContext } from "react";
 import { DataContext } from "../context/DataContext";
+import { asList } from "../utils/renderUtils";
 
 import fieldIcon from "../assets/images/field-icon.png";
 import regionIcon from "../assets/images/region-icon.png";
 
 export function CompetitorCard({ competitor }) {
   const { data } = useContext(DataContext);
-
-  function asList(list, limit) {
-    return (
-      <ul>
-        {list.map((element, index) => (
-          <li key={index}>{element}</li>
-        ))}
-      </ul>
-    );
-  }
 
   function getCompetitorShare() {
     let compStrength = competitor.empoyees + competitor.offices;
@@ -78,14 +69,14 @@ export function CompetitorCard({ competitor }) {
           <img src={regionIcon} alt="Region" />
           <div>
             <span className="label">Ринки</span>
-            {asList(competitor.company.region)}
+            {asList(competitor.company.region ?? [])}
           </div>
         </div>
         <div className="icon-text">
           <img src={fieldIcon} alt="Field" />
           <div>
             <span className="label">Сфера</span>
-            {asList(competitor.company.area)}
+            {asList(competitor.company.area ?? [])}
           </div>
         </div>
       </div>

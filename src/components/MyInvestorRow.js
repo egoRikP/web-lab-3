@@ -1,18 +1,9 @@
 import { useContext } from "react";
 import { DataContext } from "../context/DataContext";
+import { asList } from "../utils/renderUtils";
 
 export function MyInvestorRow({ investor }) {
   const { userData } = useContext(DataContext);
-
-  function asList(list) {
-    return (
-      <ul>
-        {list.map((element, index) => (
-          <li key={index}>{element}</li>
-        ))}
-      </ul>
-    );
-  }
 
   const shareValue =
     userData.company.balance * (investor.averageCheckPercent / 100);

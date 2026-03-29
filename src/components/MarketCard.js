@@ -3,11 +3,12 @@ import { DataContext } from "../context/DataContext";
 
 import fieldIcon from "../assets/images/field-icon.png";
 import regionIcon from "../assets/images/region-icon.png";
+import { asList } from "../utils/renderUtils";
 
 export function MarketCard({ market }) {
   const { userData, data, setUserData } = useContext(DataContext);
 
-  function asList(list, limit) {
+  function isIsMyCategory() {
     return (
       <ul>
         {list.map((element) => (

@@ -1,19 +1,12 @@
 import { DataContext } from "../context/DataContext.js";
 
+import investorIcon from "../assets/images/investor-icon.png";
+
 import { useContext } from "react";
+import { asList } from "../utils/renderUtils";
 
 export function InvestorCard({ investor }) {
   const { userData, setUserData } = useContext(DataContext);
-
-  function asList(list, limit) {
-    return (
-      <ul>
-        {list.map((element, index) => (
-          <li key={index}>{element}</li>
-        ))}
-      </ul>
-    );
-  }
 
   const isMatchingArea = userData?.company?.area?.some((area) =>
     investor.area.includes(area),
