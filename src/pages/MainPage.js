@@ -8,9 +8,9 @@ export function MainPage() {
         <h3 className="hero-text">
           Створи власну компанію та стань лідером ринку!
         </h3>
-        <button className="button green">
-          <Link to="create-startup">Розпочати вже зараз!</Link>
-        </button>
+        <Link className="button green" to="/create-startup">
+          Розпочати вже зараз!
+        </Link>
 
         <div className="how-to-start">
           <h3 className="how-to-start-title">Як розпочати?</h3>

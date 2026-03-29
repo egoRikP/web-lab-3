@@ -34,11 +34,7 @@ export function InvestorCard({ investor }) {
   return (
     <li className={`investor-item ${isMatchingArea ? "myCategory" : ""}`}>
       <div className="investor-header">
-        <img
-          className="investor-icon"
-          src="../src/images/investor-icon.png"
-          alt="Investor icon"
-        />
+        <img className="investor-icon" src={investorIcon} alt="Investor icon" />
         <p className="investor-name">{investor.title}</p>
       </div>
       <div className="investor-body">

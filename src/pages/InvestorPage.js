@@ -53,11 +53,7 @@ export function InvestorPage() {
                 <p>Немає за фільтрами</p>
               ) : (
                 filteredInvestors.map((investor) => (
-                  <InvestorCard
-                    key={investor.id}
-                    investor={investor}
-                    currentUser={userData}
-                  />
+                  <InvestorCard key={investor.id} investor={investor} />
                 ))
               )}
             </ul>

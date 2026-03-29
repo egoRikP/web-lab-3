@@ -8,13 +8,13 @@ export default function Footer() {
         <nav className="footer-navigation">
           <ul className="footer-navigation-list">
             <li>
-              <Link href="/my-startup">Мій стартап</Link>
+              <Link to="/my-startup">Мій стартап</Link>
             </li>
             <li>
-              <Link href="/market">Ринок</Link>
+              <Link to="/market">Ринок</Link>
             </li>
             <li>
-              <Link href="/investors">Інвестори</Link>
+              <Link to="/investors">Інвестори</Link>
             </li>
           </ul>
         </nav>

@@ -55,7 +55,6 @@ export function MyMarketRow({ market }) {
       <td>${market.startSum}</td>
       <td>
         <button
-          data-id="${id}"
           type="button"
           className="button red leave-market-button"
           onClick={leaveMarket}
