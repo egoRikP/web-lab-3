@@ -26,12 +26,13 @@ export function MarketPage() {
     );
   };
 
-  const filteredCompetitors =
-    activeFilter.length === 0
-      ? competitors
-      : competitors.filter((competitor) =>
-          competitor.company.area?.some((a) => activeFilter.includes(a)),
-        );
+  const filteredCompetitors = competitors.filter(
+    (c) =>
+      c.company &&
+      Object.keys(c.company).length > 0 &&
+      (activeFilter.length === 0 ||
+        c.company.area?.some((a) => activeFilter.includes(a))),
+  );
 
   return (
     <main className="wrapper">

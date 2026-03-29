@@ -15,9 +15,9 @@ export function InvestorCard({ investor }) {
 
   function addInvestor() {
     if (
-      !userData ||
       !isMatchingArea ||
-      userData.company.investors.includes(investor.id)
+      userData.company.investors.includes(investor.id) ||
+      userData.company.myCompanyPart <= 50
     ) {
       return;
     }
@@ -26,6 +26,9 @@ export function InvestorCard({ investor }) {
       ...userData,
       company: {
         ...userData.company,
+        myCompanyPart:
+          userData.company.myCompanyPart - investor.averageCheckPercent,
+        balance: userData.company.balance + investor.check,
         investors: [...userData.company.investors, investor.id],
       },
     });

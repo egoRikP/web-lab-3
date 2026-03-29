@@ -9,16 +9,16 @@ export function CompetitorCard({ competitor }) {
   const { data } = useContext(DataContext);
 
   function getCompetitorShare() {
-    let compStrength = competitor.empoyees + competitor.offices;
+    let compStrength = competitor.company.empoyees + competitor.company.offices;
 
     let totalMarketStrength = data.users
       .filter((c) => c.company && Object.keys(c.company).length !== 0)
       .filter((c) => {
         let isSameArea = c.company.area?.some((a) =>
-          competitor.area?.includes(a),
+          competitor.company.area?.includes(a),
         );
         let isSameRegion = c.company.region?.some((r) =>
-          competitor.region?.includes(r),
+          competitor.company.region?.includes(r),
         );
         return isSameArea && isSameRegion;
       })

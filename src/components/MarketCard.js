@@ -10,51 +10,34 @@ export function MarketCard({ market }) {
 
   function isIsMyCategory() {
     return (
-      <ul>
-        {list.map((element) => (
-          <li key={element}>{element}</li>
-        ))}
-      </ul>
+      market.area.some((e) => (userData?.company?.area || []).includes(e)) &&
+      market.region.some((e) => (userData?.company?.region || []).includes(e))
     );
   }
 
   function takeMarket() {
-    if (!userData) {
-      return;
-    }
-
     if (
+      !isIsMyCategory() ||
       userData.company.myMarkets.includes(market.id) ||
-      market.area.some((e) => userData.company.area.includes(e))
+      market.averageCheckPercent > userData.company.myCompanyPart ||
+      userData.company.balance - market.startSum < 0
     ) {
       return;
     }
 
-    let targetMarket = data.markets.find((el) => el.id === market.id);
-
-    if (
-      targetMarket.area.some((e) => userData.company.area.includes(e)) ||
-      targetMarket.averageCheckPercent > userData.company.myCompanyPart ||
-      userData.company.balance - targetMarket.startSum < 0
-    ) {
-      return;
-    }
-
-    setUserData({
-      ...userData,
+    setUserData((prev) => ({
+      ...prev,
       company: {
-        ...userData.company,
-        balance: userData.company.balance - targetMarket.startSum,
-        monthCosts: userData.company.monthCosts + targetMarket.monthPayment,
-        myMarkets: [...userData.company.myMarkets, market.id],
+        ...prev.company,
+        balance: prev.company.balance - market.monthPayment,
+        monthCosts: prev.company.monthCosts + market.monthPayment,
+        myMarkets: [...prev.company.myMarkets, market.id],
       },
-    });
+    }));
   }
 
   return (
-    <li
-      className={`card-item ${market.area.some((e) => userData?.company.area.includes(e)) ? "myCategory" : ""}`}
-    >
+    <li className={`card-item ${isIsMyCategory() ? "myCategory" : ""}`}>
       <div className="card-row grid-2">
         <div className="icon-text">
           <img src={regionIcon} alt="Region" />
