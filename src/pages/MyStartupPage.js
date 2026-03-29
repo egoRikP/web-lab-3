@@ -11,8 +11,11 @@ import { MyInvestorRow } from "../components/MyInvestorRow.js";
 import { MyMarketRow } from "../components/MyMarketRow.js";
 import { asList } from "../utils/renderUtils";
 
+import { LoginOrRegister } from "../components/LoginOrRegister.js";
+
 export function MyStartupPage() {
-  const { data, setData, userData, setUserData } = useContext(DataContext);
+  const { data, setData, userData, isLoggedIn, hasCompany, setUserData } =
+    useContext(DataContext);
 
   function addOffice() {
     setUserData({
@@ -134,19 +137,8 @@ export function MyStartupPage() {
     setData({ ...data, markets: updatedMarkets });
   }
 
-  if (!userData) {
-    return (
-      <div className="flex-column">
-        <h3>Ще немає акаунта!</h3>
-        <Link className="button green" to="/login">
-          Увійти
-        </Link>
-        <h3>Або</h3>
-        <Link className="button green" to="/register">
-          Зареєструватись
-        </Link>
-      </div>
-    );
+  if (!isLoggedIn) {
+    return <LoginOrRegister />;
   }
 
   if (Object.keys(userData.company).length == 0) {

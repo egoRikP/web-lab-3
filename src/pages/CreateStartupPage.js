@@ -6,8 +6,11 @@ import { DataContext } from "../context/DataContext.js";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
+import { LoginOrRegister } from "../components/LoginOrRegister.js";
+
 export function CreateStartupPage() {
-  const { data, userData, setUserData } = useContext(DataContext);
+  const { data, userData, isLoggedIn, hasCompany, setUserData } =
+    useContext(DataContext);
   const navigate = useNavigate();
 
   const [form, setForm] = useState({
@@ -81,6 +84,10 @@ export function CreateStartupPage() {
   useEffect(() => {
     console.log(form);
   }, [form]);
+
+  if (!isLoggedIn) {
+    return <LoginOrRegister />;
+  }
 
   return (
     <main className="wrapper">

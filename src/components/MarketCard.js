@@ -6,7 +6,7 @@ import regionIcon from "../assets/images/region-icon.png";
 import { asList } from "../utils/renderUtils";
 
 export function MarketCard({ market }) {
-  const { userData, data, setUserData } = useContext(DataContext);
+  const { userData, hasCompany, data, setUserData } = useContext(DataContext);
 
   function isIsMyCategory() {
     return (
@@ -101,6 +101,7 @@ export function MarketCard({ market }) {
         <button
           type="button"
           className="button green-btn full-width market-button"
+          disabled={!hasCompany}
           onClick={takeMarket}
         >
           увійти

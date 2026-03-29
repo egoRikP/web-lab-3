@@ -7,6 +7,10 @@ export const DataProvider = ({ children }) => {
   const [userData, setUserData] = useState(null);
   const [data, setData] = useState(null);
 
+  const isLoggedIn = !!userData;
+  const hasCompany =
+    isLoggedIn && userData.company && Object.keys(userData.company).length > 0;
+
   useEffect(() => {
     const storedData = localStorage.getItem("data");
     if (storedData) {
@@ -52,6 +56,8 @@ export const DataProvider = ({ children }) => {
         data,
         setData,
         userData,
+        isLoggedIn,
+        hasCompany,
         setUserData,
       }}
     >

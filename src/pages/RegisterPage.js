@@ -4,7 +4,7 @@ import { DataContext } from "../context/DataContext.js";
 import { useNavigate } from "react-router-dom";
 
 export function RegisterPage() {
-  const { data, setData, userData, setUserData } = useContext(DataContext);
+  const { data, setData, isLoggedIn, setUserData } = useContext(DataContext);
 
   const navigate = useNavigate();
 

@@ -10,7 +10,7 @@ import { DataContext } from "../context/DataContext";
 import { useNavigate } from "react-router-dom";
 
 export default function NavigationBar() {
-  const { userData, setUserData } = useContext(DataContext);
+  const { isLoggedIn, setUserData } = useContext(DataContext);
 
   const navigate = useNavigate();
 
@@ -62,7 +62,7 @@ export default function NavigationBar() {
       </nav>
 
       <div className="auth" id="auth">
-        {userData ? (
+        {isLoggedIn ? (
           <button className="button red" onClick={logout}>
             Вихід
           </button>

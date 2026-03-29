@@ -6,7 +6,8 @@ import { useContext } from "react";
 import { asList } from "../utils/renderUtils";
 
 export function InvestorCard({ investor }) {
-  const { userData, setUserData } = useContext(DataContext);
+  const { userData, isLoggedIn, hasCompany, setUserData } =
+    useContext(DataContext);
 
   const isMatchingArea = userData?.company?.area?.some((area) =>
     investor.area.includes(area),
@@ -72,7 +73,11 @@ export function InvestorCard({ investor }) {
       </div>
 
       {!userData?.company.investors?.includes(investor.id) ? (
-        <button className="button green investor-button" onClick={addInvestor}>
+        <button
+          className="button green investor-button"
+          onClick={addInvestor}
+          disabled={!hasCompany}
+        >
           Запросити
         </button>
       ) : (
