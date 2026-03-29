@@ -8,6 +8,7 @@ import { LoginPage } from "./pages/LoginPage.js";
 import { RegisterPage } from "./pages/RegisterPage.js";
 import { CreateStartupPage } from "./pages/CreateStartupPage.js";
 import { InvestorPage } from "./pages/InvestorPage.js";
+import { MarketPage } from "./pages/MarketPage.js";
 
 function App() {
   return (
@@ -21,6 +22,7 @@ function App() {
             <Route path="/register" element={<RegisterPage />} />
             <Route path="/create-startup" element={<CreateStartupPage />} />
             <Route path="/investors" element={<InvestorPage />} />
+            <Route path="/market" element={<MarketPage />} />
           </Routes>
           <Footer />
         </div>
