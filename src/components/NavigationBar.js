@@ -5,12 +5,14 @@ import startupIcon from "../assets/images/startup-icon.png";
 import marketIcon from "../assets/images/market-icon.png";
 import investorIcon from "../assets/images/investor-icon.png";
 import { Link } from "react-router-dom";
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { DataContext } from "../context/DataContext";
 import { useNavigate } from "react-router-dom";
 
 export default function NavigationBar() {
   const { isLoggedIn, setUserData } = useContext(DataContext);
+
+  const [isOpen, setIsOpen] = useState(false);
 
   const navigate = useNavigate();
 
@@ -21,8 +23,7 @@ export default function NavigationBar() {
   }
 
   function toggleMenu() {
-    document.getElementById("navigation").classList.toggle("open");
-    document.getElementById("auth").classList.toggle("open");
+    setIsOpen(!isOpen);
   }
 
   return (
@@ -38,7 +39,7 @@ export default function NavigationBar() {
         <span></span>
       </button>
 
-      <nav className="navigation" id="navigation">
+      <nav className={`navigation ${isOpen ? "open" : ""}`}>
         <ul className="navigation-list">
           <li>
             <Link to={"/my-startup"} className="navigation-item">
@@ -61,7 +62,7 @@ export default function NavigationBar() {
         </ul>
       </nav>
 
-      <div className="auth" id="auth">
+      <div className={`auth ${isOpen ? "open" : ""}`}>
         {isLoggedIn ? (
           <button className="button red" onClick={logout}>
             Вихід
