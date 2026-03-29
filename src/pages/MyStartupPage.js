@@ -1,6 +1,6 @@
 import "../assets/styles/MyStartupPage.css";
 
-import { useContext } from "react";
+import { useContext, useEffect, useRef } from "react";
 import fieldIcon from "../assets/images/field-icon.png";
 import regionIcon from "../assets/images/region-icon.png";
 
@@ -13,15 +13,27 @@ import { asList } from "../utils/renderUtils";
 
 import { LoginOrRegister } from "../components/LoginOrRegister.js";
 
+import Chart from "chart.js/auto";
+
 export function MyStartupPage() {
   const { data, setData, userData, isLoggedIn, hasCompany, setUserData } =
     useContext(DataContext);
 
+  function isEnoughtMoney(need) {
+    return userData.company.balance >= need;
+  }
+
   function addOffice() {
+    if (!isEnoughtMoney(1500)) {
+      return;
+    }
+
     setUserData({
       ...userData,
       company: {
         ...userData.company,
+        balance: userData.company.balance - 1500,
+        monthCosts: userData.company.monthCosts + 1500,
         offices: userData.company.offices + 1,
       },
     });
@@ -41,6 +53,7 @@ export function MyStartupPage() {
       ...userData,
       company: {
         ...userData.company,
+        monthCosts: userData.company.monthCosts - 1500,
         offices: userData.company.offices - 1,
       },
     });
@@ -48,9 +61,10 @@ export function MyStartupPage() {
 
   function addEmployee() {
     if (
+      !isEnoughtMoney(500) ||
       userData.company.offices * userData.company.maxEmpoyeesPerOffice -
         userData.company.empoyees <=
-      0
+        0
     ) {
       return;
     }
@@ -59,6 +73,8 @@ export function MyStartupPage() {
       ...userData,
       company: {
         ...userData.company,
+        balance: userData.company.balance - 500,
+        monthCosts: userData.company.monthCosts + 500,
         empoyees: userData.company.empoyees + 1,
       },
     });
@@ -73,6 +89,7 @@ export function MyStartupPage() {
       ...userData,
       company: {
         ...userData.company,
+        monthCosts: userData.company.monthCosts - 500,
         empoyees: userData.company.empoyees - 1,
       },
     });
@@ -170,6 +187,64 @@ export function MyStartupPage() {
 
     setData({ ...data, markets: updatedMarkets });
   }
+
+  const chartRef = useRef(null);
+  const chartInstanceRef = useRef(null);
+
+  useEffect(() => {
+    const ctx = chartRef.current;
+    if (!ctx) return;
+
+    const history = userData?.company?.monthHistory || [];
+    const labels = history.map((_, i) => `Міс. ${i + 1}`);
+    const realBalance = history.map((m) => m.balance);
+    const modelBalance = history.map((m) => m.balance + m.costs);
+
+    if (chartInstanceRef.current) {
+      chartInstanceRef.current.data.labels = labels;
+      chartInstanceRef.current.data.datasets[0].data = realBalance;
+      chartInstanceRef.current.data.datasets[1].data = modelBalance;
+      chartInstanceRef.current.update();
+      return;
+    }
+
+    chartInstanceRef.current = new Chart(ctx, {
+      type: "line",
+      data: {
+        labels,
+        datasets: [
+          {
+            label: "Реальний баланс",
+            data: realBalance,
+            borderColor: "#1A794B",
+            backgroundColor: "rgba(50, 199, 72, 0.1)",
+            fill: true,
+            tension: 0.3,
+          },
+          {
+            label: "Без витрат (модель)",
+            data: modelBalance,
+            borderColor: "#aaa",
+            borderDash: [5, 5],
+            fill: false,
+            tension: 0.3,
+          },
+        ],
+      },
+      options: {
+        responsive: true,
+        scales: {
+          y: { ticks: { callback: (val) => `$${val.toLocaleString()}` } },
+        },
+      },
+    });
+
+    return () => {
+      // cleanup при unmount
+      chartInstanceRef.current?.destroy();
+      chartInstanceRef.current = null;
+    };
+  }, [userData?.company?.monthHistory]);
 
   if (!isLoggedIn) {
     return <LoginOrRegister />;
@@ -270,7 +345,7 @@ export function MyStartupPage() {
             </div>
 
             <div className="my-startup-info-element">
-              <canvas id="balanceChart"></canvas>
+              <canvas ref={chartRef}></canvas>
               <h3 className="my-startup-info-title">Баланс по місяцях</h3>
             </div>
           </div>
