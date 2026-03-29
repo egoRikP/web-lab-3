@@ -1,6 +1,6 @@
 import "../assets/styles/LoginPage.css";
 
-import { useContext } from "react";
+import { useContext, useEffect } from "react";
 import { DataContext } from "../context/DataContext.js";
 
 import { useState } from "react";
@@ -10,6 +10,12 @@ export function LoginPage() {
   const { data, isLoggedIn, setUserData } = useContext(DataContext);
 
   const navigate = useNavigate();
+
+  useEffect(() => {
+    if (isLoggedIn) {
+      navigate("/my-startup");
+    }
+  });
 
   const [form, setForm] = useState({
     email: "",
@@ -44,7 +50,6 @@ export function LoginPage() {
     }
 
     setUserData(user);
-
     navigate("/my-startup");
   };
 

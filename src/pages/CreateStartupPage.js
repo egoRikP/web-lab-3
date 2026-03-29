@@ -13,6 +13,12 @@ export function CreateStartupPage() {
     useContext(DataContext);
   const navigate = useNavigate();
 
+  useEffect(() => {
+    if (hasCompany) {
+      navigate("/my-startup");
+    }
+  });
+
   const [form, setForm] = useState({
     title: "",
     description: "",

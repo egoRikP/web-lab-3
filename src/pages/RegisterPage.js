@@ -8,6 +8,12 @@ export function RegisterPage() {
 
   const navigate = useNavigate();
 
+  useEffect(() => {
+    if (isLoggedIn) {
+      navigate("/my-startup");
+    }
+  });
+
   const [form, setForm] = useState({
     nickname: "",
     email: "",
